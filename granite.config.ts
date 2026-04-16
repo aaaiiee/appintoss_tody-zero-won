@@ -1,18 +1,22 @@
 import { defineConfig } from '@apps-in-toss/web-framework/config';
 
 export default defineConfig({
-  appName: 'today-no-spend',
+  appName: 'today-zero-won',
   brand: {
     displayName: '오늘도 무지출',
     primaryColor: '#FF6B9D',
     icon: './assets/icon-600x600.png',
-    bridgeColorMode: 'basic',
   },
+  permissions: [],
   navigationBar: {
     withBackButton: true,
     withHomeButton: true,
   },
-  scheme: 'today-no-spend',
-  permissions: [],
-  plugins: [],
+  web: {
+    port: 8080,
+    commands: {
+      dev: 'vite',
+      build: 'vite build',
+    },
+  },
 });
