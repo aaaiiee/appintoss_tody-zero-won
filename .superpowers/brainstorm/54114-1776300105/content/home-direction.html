@@ -1,0 +1,123 @@
+<h2>홈 스크린 — 어떤 방향이 끌리세요?</h2>
+<p class="subtitle">"오느도 무지출" 앱을 처음 열었을 때 보이는 메인 화면입니다. 3가지 비주얼 방향을 비교해보세요.</p>
+
+<div class="cards">
+
+  <!-- A: 돼지저금통 중심 (성장형) -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:linear-gradient(180deg,#FFF5F7 0%,#FFE4EC 100%);padding:24px 16px;height:440px;position:relative;overflow:hidden;">
+      <div style="text-align:center;">
+        <div style="font-size:11px;color:#6B7280;letter-spacing:1px;margin-bottom:4px;">오늘도 무지출</div>
+        <div style="font-size:13px;color:#3182F6;font-weight:700;margin-bottom:20px;">🔥 12일 연속</div>
+
+        <!-- 돼지 캐릭터 (크게, 중앙) -->
+        <div style="font-size:128px;line-height:1;margin:20px 0 12px;">🐷</div>
+        <div style="font-size:13px;color:#374151;font-weight:600;margin-bottom:8px;">꼬물이 Lv.3</div>
+        <div style="background:#fff;border-radius:8px;padding:8px 12px;margin:0 24px 20px;">
+          <div style="font-size:10px;color:#9CA3AF;margin-bottom:4px;">성장까지 48P</div>
+          <div style="height:6px;background:#F3F4F6;border-radius:3px;overflow:hidden;">
+            <div style="height:100%;width:72%;background:#FF6B9D;"></div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div style="background:#FF6B9D;color:#fff;padding:14px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(255,107,157,0.3);">
+          오늘 0원 인증하기 💸
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. 캐릭터 성장형</h3>
+      <p>돼지저금통 "꼬물이"가 주인공. 연속일수에 따라 Lv업+진화. 감성+소유욕 자극. 여성 유저 친화.</p>
+    </div>
+  </div>
+
+  <!-- B: 숫자/스트릭 강조 (게이미피케이션) -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#111827;padding:24px 16px;height:440px;position:relative;overflow:hidden;color:#fff;">
+      <div style="text-align:center;">
+        <div style="font-size:11px;color:#9CA3AF;letter-spacing:1px;margin-bottom:20px;">오늘도 무지출</div>
+
+        <!-- 거대한 숫자 -->
+        <div style="font-size:96px;font-weight:900;line-height:1;background:linear-gradient(180deg,#FF6B9D 0%,#FFB84D 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px;">12</div>
+        <div style="font-size:14px;color:#E5E7EB;font-weight:600;margin-bottom:24px;">일 연속 🔥</div>
+
+        <!-- 돼지 작게 -->
+        <div style="font-size:40px;margin:8px 0 12px;">🐷</div>
+
+        <!-- 오늘 현황 -->
+        <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:12px;margin:0 16px 16px;text-align:left;">
+          <div style="font-size:10px;color:#9CA3AF;margin-bottom:6px;">오늘 지출</div>
+          <div style="font-size:22px;font-weight:700;color:#FFB84D;">₩ 0</div>
+        </div>
+
+        <!-- CTA -->
+        <div style="background:#FFB84D;color:#111827;padding:14px;border-radius:12px;font-weight:800;font-size:14px;">
+          인증하고 5P 받기 ⚡
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B. 숫자 강조 · 다크톤</h3>
+      <p>연속일수를 거대하게. 스트릭 도파민 자극. 남성/게이머 감성. 리텐션 숫자 심리 강함.</p>
+    </div>
+  </div>
+
+  <!-- C: 친구방 피드 중심 (소셜) -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#F9FAFB;padding:16px 12px;height:440px;position:relative;overflow:hidden;">
+      <!-- 상단 현황 카드 -->
+      <div style="background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+        <div style="font-size:32px;">🐷</div>
+        <div style="flex:1;text-align:left;">
+          <div style="font-size:11px;color:#6B7280;">내 연속</div>
+          <div style="font-size:16px;font-weight:700;color:#111827;">12일 🔥</div>
+        </div>
+        <div style="background:#3182F6;color:#fff;padding:8px 12px;border-radius:10px;font-size:11px;font-weight:700;">인증</div>
+      </div>
+
+      <!-- 방 제목 -->
+      <div style="font-size:11px;color:#6B7280;margin:8px 4px 6px;font-weight:600;">월급날 지킴이 · 4명</div>
+
+      <!-- 피드 아이템들 -->
+      <div style="background:#fff;border-radius:12px;padding:10px;margin-bottom:6px;display:flex;gap:8px;align-items:center;">
+        <div style="width:28px;height:28px;border-radius:50%;background:#FFE4EC;display:flex;align-items:center;justify-content:center;font-size:14px;">🐷</div>
+        <div style="flex:1;text-align:left;">
+          <div style="font-size:11px;font-weight:600;color:#111827;">지은 · 7일째</div>
+          <div style="font-size:10px;color:#6B7280;">오늘도 집밥 인증 📸</div>
+        </div>
+        <div style="font-size:10px;color:#10B981;font-weight:700;">✓</div>
+      </div>
+
+      <div style="background:#fff;border-radius:12px;padding:10px;margin-bottom:6px;display:flex;gap:8px;align-items:center;">
+        <div style="width:28px;height:28px;border-radius:50%;background:#DBEAFE;display:flex;align-items:center;justify-content:center;font-size:14px;">🐷</div>
+        <div style="flex:1;text-align:left;">
+          <div style="font-size:11px;font-weight:600;color:#111827;">민호 · 3일째</div>
+          <div style="font-size:10px;color:#EF4444;">점심 편의점 😭 실패</div>
+        </div>
+        <div style="font-size:10px;color:#EF4444;font-weight:700;">✗</div>
+      </div>
+
+      <div style="background:#fff;border-radius:12px;padding:10px;margin-bottom:6px;display:flex;gap:8px;align-items:center;">
+        <div style="width:28px;height:28px;border-radius:50%;background:#FEF3C7;display:flex;align-items:center;justify-content:center;font-size:14px;">🐷</div>
+        <div style="flex:1;text-align:left;">
+          <div style="font-size:11px;font-weight:600;color:#111827;">수진 · 21일째</div>
+          <div style="font-size:10px;color:#6B7280;">면제권 사용 🎟️</div>
+        </div>
+        <div style="font-size:10px;color:#F59E0B;font-weight:700;">~</div>
+      </div>
+
+      <!-- 하단 탭바 느낌 -->
+      <div style="background:#fff;border-radius:12px;padding:10px;text-align:center;font-size:10px;color:#9CA3AF;margin-top:8px;">
+        🏠 홈 · 🏆 랭킹 · 👥 친구방 · 👤 프로필
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. 소셜 피드형</h3>
+      <p>친구방 멤버 현황이 메인. 실시간 공감/압박. 인스타 스타일. 바이럴/초대 유도 최강.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:24px;">💡 또는 "A+C 혼합"처럼 복합 답변도 OK입니다. 브라우저에서 클릭하거나 터미널로 답변해주세요.</p>
