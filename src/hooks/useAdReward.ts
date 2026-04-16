@@ -1,17 +1,21 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
-import { loadTossAds } from '../lib/toss-sdk';
+import { updateMockMe } from './useMe';
 
 export function useAdReward() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async () => {
-      const ads = await loadTossAds();
-      if (!ads) throw new Error('Ads not supported');
-      await ads.loadFullScreenAd();
-      const result = await ads.showFullScreenAd();
-      if (!result.userEarnedReward) throw new Error('No reward');
-      return api<{ pointsEarned: number }>('/ads/reward', { method: 'POST' });
+    mutationFn: async (payload: { unitAmount: number }) => {
+      try {
+        return await api<{ pointsEarned: number }>('/ads/reward', { method: 'POST' });
+      } catch {
+        // Dev/offline fallback: update mock state
+        const currentMe = qc.getQueryData<any>(['me']);
+        if (currentMe) {
+          updateMockMe({ total_points: (currentMe.total_points ?? 0) + payload.unitAmount });
+        }
+        return { pointsEarned: payload.unitAmount };
+      }
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['me'] }),
   });

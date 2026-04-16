@@ -180,8 +180,20 @@
   "hotPaths": [
     {
       "path": "package.json",
-      "accessCount": 20,
-      "lastAccessed": 1772986842730,
+      "accessCount": 23,
+      "lastAccessed": 1776313377266,
+      "type": "file"
+    },
+    {
+      "path": "src",
+      "accessCount": 16,
+      "lastAccessed": 1776340578961,
+      "type": "directory"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-04-16-nospend-challenge-plan.md",
+      "accessCount": 15,
+      "lastAccessed": 1776312643302,
       "type": "file"
     },
     {
@@ -191,10 +203,22 @@
       "type": "file"
     },
     {
+      "path": "index.html",
+      "accessCount": 7,
+      "lastAccessed": 1776313538106,
+      "type": "file"
+    },
+    {
       "path": "",
       "accessCount": 6,
       "lastAccessed": 1772983815059,
       "type": "directory"
+    },
+    {
+      "path": ".env.example",
+      "accessCount": 5,
+      "lastAccessed": 1776342152887,
+      "type": "file"
     },
     {
       "path": "README.md",
@@ -206,6 +230,12 @@
       "path": "vite.config.ts",
       "accessCount": 4,
       "lastAccessed": 1772986462338,
+      "type": "file"
+    },
+    {
+      "path": "granite.config.ts",
+      "accessCount": 4,
+      "lastAccessed": 1776313377194,
       "type": "file"
     },
     {
@@ -257,12 +287,6 @@
       "type": "file"
     },
     {
-      "path": "src",
-      "accessCount": 2,
-      "lastAccessed": 1772986676430,
-      "type": "directory"
-    },
-    {
       "path": "src\\components\\ui\\command.tsx",
       "accessCount": 2,
       "lastAccessed": 1772986797190,
@@ -284,6 +308,24 @@
       "path": ".superpowers/brainstorm/54114-1776300105/content/home-a-character.html",
       "accessCount": 2,
       "lastAccessed": 1776300815284,
+      "type": "file"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-04-16-nospend-challenge-design.md",
+      "accessCount": 2,
+      "lastAccessed": 1776312633813,
+      "type": "file"
+    },
+    {
+      "path": "CLAUDE.md",
+      "accessCount": 2,
+      "lastAccessed": 1776312671021,
+      "type": "file"
+    },
+    {
+      "path": "supabase/migrations/0001_init_users.sql",
+      "accessCount": 2,
+      "lastAccessed": 1776341974259,
       "type": "file"
     },
     {
@@ -365,12 +407,6 @@
       "type": "file"
     },
     {
-      "path": "CLAUDE.md",
-      "accessCount": 1,
-      "lastAccessed": 1772984349657,
-      "type": "file"
-    },
-    {
       "path": "docs\\lovable-rules\\00-core-workflow.md",
       "accessCount": 1,
       "lastAccessed": 1772985407081,
@@ -437,15 +473,9 @@
       "type": "file"
     },
     {
-      "path": "docs/superpowers/specs/2026-04-16-nospend-challenge-design.md",
+      "path": "src/config/env.ts",
       "accessCount": 1,
-      "lastAccessed": 1776301276049,
-      "type": "file"
-    },
-    {
-      "path": "docs/superpowers/plans/2026-04-16-nospend-challenge-plan.md",
-      "accessCount": 1,
-      "lastAccessed": 1776302040872,
+      "lastAccessed": 1776302870009,
       "type": "file"
     }
   ],

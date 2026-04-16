@@ -21,10 +21,24 @@ export default async function handler(req: Request): Promise<Response> {
   if (!user) {
     const ins = await sb
       .from('users')
-      .insert({ toss_ci: tokens.tossCi, nickname: tokens.nickname })
+      .insert({
+        toss_ci: tokens.tossCi,
+        toss_user_key: tokens.userKey,
+        nickname: tokens.nickname,
+      })
       .select()
       .single();
     user = ins.data;
+  } else {
+    // 재로그인 — userKey 최신화 + unlink 상태 초기화 (재연동)
+    await sb
+      .from('users')
+      .update({
+        toss_user_key: tokens.userKey,
+        unlinked_at: null,
+        terms_withdrawn_at: null,
+      })
+      .eq('id', user.id);
   }
 
   await sb.from('toss_tokens').upsert({

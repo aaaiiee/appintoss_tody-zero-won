@@ -1,7 +1,7 @@
 {
   "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"ls -la && echo \\\"---\\\" && cat package.json 2>/dev/null | head -50 && echo \\\"---\\\" && ls granite.config.ts index.html 2>/dev/null && echo \\\"---\\\" && (git log --oneline -10 2>/dev/null || ec...",
-  "error": "Exit code 1\ntotal 4144\ndrwxrwxr-x@ 28 openmacm4  staff      896 Apr 16 09:41 .\ndrwx------  23 openmacm4  staff      736 Apr 16 01:04 ..\ndrwxrwxr-x@  9 openmacm4  staff      288 Apr 16 08:57 .bkit\ndrwxrwxr-x@  3 openmacm4  staff       96 Mar 24 01:39 .claude\n-rw-rw-r--@  1 openmacm4  staff      253 Mar 24 01:39 .gitignore\n-rw-rw-r--@  1 openmacm4  staff      465 Mar 24 01:39 .mcp.json\ndrwxrwxr-x@  5 openmacm4  staff      160 Apr 16 10:14 .omc\ndrwxrwxr-x@  4 openmacm4  staff      128 Mar 24 01:39 ...",
-  "timestamp": "2026-04-16T01:15:42.921Z",
+  "tool_input_preview": "{\"command\":\"npm audit 2>&1\",\"description\":\"Show remaining vulnerabilities\"}",
+  "error": "Exit code 1\n# npm audit report\n\n@fastify/middie  <=9.1.0\nSeverity: high\nFastify Middie Middleware Path Bypass - https://github.com/advisories/GHSA-cxrg-g7r8-w69p\n@fastify/middie has Improper Path Normalization when Using Path-Scoped Middleware - https://github.com/advisories/GHSA-8p85-9qpw-fwgw\nfix available via `npm audit fix --force`\nWill install @apps-in-toss/web-framework@1.14.1, which is a breaking change\nnode_modules/@fastify/middie\n  @granite-js/mpack  *\n  Depends on vulnerable versions o...",
+  "timestamp": "2026-04-16T12:48:05.502Z",
   "retry_count": 1
 }

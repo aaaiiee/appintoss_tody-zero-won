@@ -5,6 +5,7 @@ export type TossTokens = {
   refreshToken: string;
   tossCi: string;
   nickname: string;
+  userKey: number;
 };
 
 export async function exchangeCode(code: string): Promise<TossTokens> {
@@ -40,5 +41,6 @@ export async function exchangeCode(code: string): Promise<TossTokens> {
     refreshToken: tokens.refresh_token,
     tossCi: user.ci,
     nickname: user.nickname,
+    userKey: Number(user.userKey ?? user.user_key),
   };
 }

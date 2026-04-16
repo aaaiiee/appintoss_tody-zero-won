@@ -1,6 +1,22 @@
+import { useState } from 'react';
 import { login } from '../lib/auth';
 
 export function IntroScreen() {
+  const [pending, setPending] = useState(false);
+  const [err, setErr] = useState('');
+
+  async function handleStart() {
+    setErr('');
+    setPending(true);
+    try {
+      await login();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : '로그인 중 문제가 발생했어요');
+    } finally {
+      setPending(false);
+    }
+  }
+
   return (
     <div
       style={{
@@ -21,21 +37,29 @@ export function IntroScreen() {
         친구들과 함께 0원 챌린지 시작!
       </p>
       <button
-        onClick={login}
+        onClick={handleStart}
+        disabled={pending}
+        type="button"
         style={{
           marginTop: 32,
-          background: '#FF6B9D',
+          background: pending ? '#D1D5DB' : '#FF6B9D',
           color: '#fff',
           padding: '16px 48px',
           borderRadius: 14,
           fontSize: 16,
           fontWeight: 700,
           border: 'none',
-          boxShadow: '0 6px 16px rgba(255,107,157,0.4)',
+          boxShadow: pending ? 'none' : '0 6px 16px rgba(255,107,157,0.4)',
+          cursor: pending ? 'default' : 'pointer',
         }}
       >
-        시작하기
+        {pending ? '잠시만요...' : '시작하기'}
       </button>
+      {err && (
+        <p style={{ color: '#EF4444', marginTop: 16, fontSize: 13, textAlign: 'center' }}>
+          {err}
+        </p>
+      )}
     </div>
   );
 }
