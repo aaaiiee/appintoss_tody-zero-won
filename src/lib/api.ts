@@ -15,6 +15,9 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     useAuth.getState().clear();
     throw new Error('Unauthorized');
   }
-  if (!res.ok) throw new Error(`API ${path} ${res.status}`);
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`API ${path} ${res.status}: ${errText.slice(0, 200)}`);
+  }
   return res.json();
 }

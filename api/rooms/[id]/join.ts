@@ -1,7 +1,8 @@
 import { requireUser } from '../../_lib/auth-middleware';
+import { webAdapter } from '../../_lib/adapter';
 import { supabase } from '../../_lib/supabase';
 
-export default async function handler(
+async function handler(
   req: Request,
   _ctx: { params: { id: string } }
 ): Promise<Response> {
@@ -38,3 +39,5 @@ export default async function handler(
     throw e;
   }
 }
+
+export default webAdapter(handler);

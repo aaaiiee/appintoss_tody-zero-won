@@ -1,4 +1,5 @@
 import { requireUser } from '../_lib/auth-middleware';
+import { webAdapter } from '../_lib/adapter';
 import { supabase } from '../_lib/supabase';
 import { computeNextStreak } from '../_lib/streak';
 import { applyExemption } from '../_lib/exemption';
@@ -10,7 +11,7 @@ function todayKST(): string {
   return kst.toISOString().slice(0, 10);
 }
 
-export default async function handler(req: Request): Promise<Response> {
+async function handler(req: Request): Promise<Response> {
   try {
     const userId = await requireUser(req);
     const sb = supabase();
@@ -104,3 +105,5 @@ export default async function handler(req: Request): Promise<Response> {
     throw e;
   }
 }
+
+export default webAdapter(handler);

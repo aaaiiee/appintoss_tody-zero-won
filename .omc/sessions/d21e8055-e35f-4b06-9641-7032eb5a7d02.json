@@ -1,8 +1,8 @@
 {
   "session_id": "d21e8055-e35f-4b06-9641-7032eb5a7d02",
-  "ended_at": "2026-04-16T04:03:45.762Z",
+  "ended_at": "2026-04-16T14:36:02.119Z",
   "reason": "other",
-  "agents_spawned": 6,
-  "agents_completed": 5,
+  "agents_spawned": 1,
+  "agents_completed": 1,
   "modes_used": []
 }

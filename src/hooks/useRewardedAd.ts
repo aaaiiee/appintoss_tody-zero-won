@@ -34,7 +34,7 @@ export function useRewardedAd(options?: {
       }
       setStatus('loading');
       const unregister = loadFullScreenAd({
-        adGroupId: REWARDED_AD_GROUP_ID,
+        options: { adGroupId: REWARDED_AD_GROUP_ID },
         onEvent: (event: LoadEvent) => {
           if (event.type === 'loaded') {
             setStatus('ready');
@@ -42,6 +42,10 @@ export function useRewardedAd(options?: {
             setStatus('idle');
             setError(event.data?.message ?? '광고 로드 실패');
           }
+        },
+        onError: (err: Error) => {
+          setStatus('idle');
+          setError(err.message);
         },
       });
       unregisterLoadRef.current = typeof unregister === 'function' ? unregister : null;
@@ -61,7 +65,7 @@ export function useRewardedAd(options?: {
       rewardedThisSessionRef.current = false;
       setStatus('showing');
       const unregister = showFullScreenAd({
-        adGroupId: REWARDED_AD_GROUP_ID,
+        options: { adGroupId: REWARDED_AD_GROUP_ID },
         onEvent: (event: ShowEvent) => {
           if (event.type === 'show') {
             // pause app media if any
@@ -78,6 +82,11 @@ export function useRewardedAd(options?: {
             setError(event.data?.message ?? '광고 표시 실패');
             loadAd();
           }
+        },
+        onError: (err: Error) => {
+          setStatus('idle');
+          setError(err.message);
+          loadAd();
         },
       });
       if (typeof unregister === 'function') {

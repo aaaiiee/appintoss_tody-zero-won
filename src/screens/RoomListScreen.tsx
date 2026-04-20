@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMyRooms, useJoinRoom } from '../hooks/useRooms';
+import { BannerAd } from '../components/BannerAd';
 
 export function RoomListScreen() {
   const { data } = useMyRooms();
@@ -156,6 +157,11 @@ export function RoomListScreen() {
             <br />방을 만들거나 코드로 참여해보세요!
           </div>
         )}
+      </div>
+
+      {/* 배너 광고 */}
+      <div style={{ marginTop: 16 }}>
+        <BannerAd variant="text" mode="inline" />
       </div>
     </div>
   );

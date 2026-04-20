@@ -1,11 +1,12 @@
 import { requireUser } from '../_lib/auth-middleware';
+import { webAdapter } from '../_lib/adapter';
 import { supabase } from '../_lib/supabase';
 
 function todayKST(): string {
   return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
-export default async function handler(req: Request): Promise<Response> {
+async function handler(req: Request): Promise<Response> {
   if (req.method !== 'POST') return new Response('Method Not Allowed', { status: 405 });
   try {
     const userId = await requireUser(req);
@@ -33,3 +34,5 @@ export default async function handler(req: Request): Promise<Response> {
     throw e;
   }
 }
+
+export default webAdapter(handler);

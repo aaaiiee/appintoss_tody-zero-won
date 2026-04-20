@@ -1,11 +1,12 @@
 import { requireUser } from '../_lib/auth-middleware';
+import { webAdapter } from '../_lib/adapter';
 import { supabase } from '../_lib/supabase';
 
 function genCode() {
   return Math.random().toString(36).slice(2, 10).toUpperCase();
 }
 
-export default async function handler(req: Request): Promise<Response> {
+async function handler(req: Request): Promise<Response> {
   try {
     const userId = await requireUser(req);
     const sb = supabase();
@@ -36,3 +37,5 @@ export default async function handler(req: Request): Promise<Response> {
     throw e;
   }
 }
+
+export default webAdapter(handler);

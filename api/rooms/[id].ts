@@ -1,11 +1,12 @@
 import { requireUser } from '../_lib/auth-middleware';
+import { webAdapter } from '../_lib/adapter';
 import { supabase } from '../_lib/supabase';
 
 function todayKST(): string {
   return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
-export default async function handler(
+async function handler(
   req: Request,
   ctx: { params: { id: string } }
 ): Promise<Response> {
@@ -43,3 +44,5 @@ export default async function handler(
     throw e;
   }
 }
+
+export default webAdapter(handler);

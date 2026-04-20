@@ -14,5 +14,45 @@
     "feature": null,
     "phase": null,
     "progress": null
+  },
+  {
+    "sessionId": "d21e8055-e35f-4b06-9641-7032eb5a7d02",
+    "reason": "other",
+    "endedAt": "2026-04-16T14:36:02.005Z",
+    "feature": null,
+    "phase": null,
+    "progress": null
+  },
+  {
+    "sessionId": "852e9f0c-73b0-46b6-a0af-495f44acbe03",
+    "reason": "other",
+    "endedAt": "2026-04-16T14:36:02.010Z",
+    "feature": null,
+    "phase": null,
+    "progress": null
+  },
+  {
+    "sessionId": "63b41b2b-6fce-4edc-b010-dbf2897fefe8",
+    "reason": "other",
+    "endedAt": "2026-04-16T14:36:26.360Z",
+    "feature": null,
+    "phase": null,
+    "progress": null
+  },
+  {
+    "sessionId": "852e9f0c-73b0-46b6-a0af-495f44acbe03",
+    "reason": "other",
+    "endedAt": "2026-04-16T14:36:31.622Z",
+    "feature": null,
+    "phase": null,
+    "progress": null
+  },
+  {
+    "sessionId": "8e859642-7b65-4bb9-9781-772d66e1bb6d",
+    "reason": "other",
+    "endedAt": "2026-04-20T04:01:15.180Z",
+    "feature": null,
+    "phase": null,
+    "progress": null
   }
 ]
