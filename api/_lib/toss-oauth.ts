@@ -49,9 +49,9 @@ type TossResult<T> =
   | { resultType: 'SUCCESS'; success: T }
   | { resultType: 'FAIL'; fail: { errorCode: string; reason?: string } };
 
-async function tossFetch<T>(path: string, init: RequestInit): Promise<T> {
+async function tossFetchOnce<T>(path: string, init: RequestInit, timeoutMs: number): Promise<T> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(`${TOSS_API_BASE}${path}`, {
       ...init,
@@ -70,6 +70,29 @@ async function tossFetch<T>(path: string, init: RequestInit): Promise<T> {
     return body.success;
   } finally {
     clearTimeout(timeout);
+  }
+}
+
+function isRetryableError(e: unknown): boolean {
+  if (!(e instanceof Error)) return false;
+  const msg = e.message.toLowerCase();
+  return (
+    e.name === 'AbortError' ||
+    msg.includes('aborted') ||
+    msg.includes('socket hang up') ||
+    msg.includes('econnreset') ||
+    msg.includes('fetch failed')
+  );
+}
+
+async function tossFetch<T>(path: string, init: RequestInit): Promise<T> {
+  try {
+    return await tossFetchOnce<T>(path, init, 12000);
+  } catch (e) {
+    if (!isRetryableError(e)) throw e;
+    // 짧은 백오프 후 1회 재시도 (콜드 스타트/일시 네트워크 오류 대비)
+    await new Promise((r) => setTimeout(r, 500));
+    return tossFetchOnce<T>(path, init, 12000);
   }
 }
 

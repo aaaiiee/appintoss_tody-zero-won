@@ -1,9 +1,11 @@
 {
   "buildCommand": "vite build",
   "outputDirectory": "dist",
+  "regions": ["icn1"],
   "functions": {
     "api/**/*.ts": {
-      "runtime": "@vercel/node@5.0.0"
+      "runtime": "@vercel/node@5.0.0",
+      "maxDuration": 30
     }
   }
 }
